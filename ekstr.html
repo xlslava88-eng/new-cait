@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Сайт Иванцова Вячеслава</title>
+  <style>
+    body {
+      font-family: Comic Sans MS, Arial, sans-serif;
+      background: #ffe9f2;
+      text-align: center;
+      padding: 30px;
+      margin: 0;
+    }
+    
+    .author-line {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #c2185b;
+      margin-bottom: 10px;
+      border-bottom: 2px dashed #c2185b;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    h1 { color: #e91e63; }
+    h1 .flo { display: inline-block; animation: flo 2s infinite; }
+    @keyframes flo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .box {
+      background: #fff;
+      max-width: 450px;
+      margin: 15px auto;
+      padding: 20px;
+      border: 3px dashed #e91e63;
+      border-radius: 15px;
+    }
+
+    .big {
+      font-size: 40px;
+      color: #e91e63;
+      font-weight: bold;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 18px;
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #c2185b; transform: scale(1.08); }
+    button:active { transform: scale(0.95); }
+
+    #pop {
+      position: fixed;
+      font-size: 30px;
+      pointer-events: none;
+      animation: up 1s forwards;
+    }
+    @keyframes up {
+      to { transform: translateY(-120px); opacity: 0; }
+    }
+
+    footer { margin-top: 40px; font-size: 14px; color: #888; }
+  </style>
+</head>
+<body>
+
+  <!-- Строчка с именем автора -->
+  <div class="author-line">Иванцов Вячеслав</div>
+
+  <h1><span class="flo">🎈</span> добро пожаловать <span class="flo">🎈</span></h1>
+
+  <div class="box">
+    <p>очень важная информация:</p>
+    <p>все заебали хочу на бали</p>
+  </div>
+
+  <div class="box">
+    <p>Счётчик кликов по сайту:</p>
+    <div class="big" id="count">0</div>
+    <button onclick="klik()">КЛИКНИ МЕНЯ!</button>
+    <button onclick="fact()">Случайный факт 🤓</button>
+    <p id="fakt" style="min-height: 20px; color: #555;"></p>
+  </div>
+
+  <div class="box">
+    <p>а также скоро праздники поэтому предлогаю пройти по ссылкам:</p>
+    <a href="https://avatars.mds.yandex.net/i?id=052e79f4a49e8d2b46afd254db78cced_l-4613040-images-thumbs&n=13">*****</a> |
+    <a href="https://avatars.mds.yandex.net/i?id=60e19733e4a4ac6a69f5396adc6f216c_l-5656961-images-thumbs&n=13">******</a>
+  </div>
+
+  <footer>не смотри сюда!!!</footer>
+
+  <script>
+    var n = 0;
+
+    function klik() {
+      n = n + 1;
+      document.getElementById('count').textContent = n;
+
+      // Вылетающие смайлики
+      var pop = document.createElement('span');
+      pop.id = 'pop';
+      pop.textContent = ['✨', '💥', '🚀', '😄'][Math.floor(Math.random() * 4)];
+      pop.style.left = (Math.random() * 80 + 10) + '%';
+      pop.style.top = (Math.random() * 30 + 30) + '%';
+      document.body.appendChild(pop);
+      setTimeout(function () { pop.remove(); }, 1000);
+
+      // На 10-м клике — режим победителя!
+      if (n == 10) {
+        document.body.style.background = '#fff9c4';
+        document.getElementById('count').textContent = '10 🏆';
+        alert('иди нахер от сюда и не тыкай ничего');
+      }
+    }
+
+    // Случайные факты
+    var facts = [
+      'Один человек сильно привязался к люстре и умер.',
+      'Учительница сказала, что тот, кто курит больше не вырастет. И в подтверждение своих слов застрелила семиклассника Петю.',
+      'Мёд не портится: находили мёд, которому 3000 лет! 🍯',
+      'В Якутии бывает холоднее, чем на Марсе! ❄️',
+      '50-летняя Елена вышла замуж по расчету, но не подрасчитала и умерла раньше.'
+    ];
+    function fact() {
+      var f = facts[Math.floor(Math.random() * facts.length)];
+      document.getElementById('fakt').textContent = f;
+    }
+  </script>
+
+</body>
+</html>
